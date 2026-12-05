@@ -1,0 +1,17 @@
+name: runner-check
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: short note
+        required: false
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "started $(date -u +%H:%M:%S)"
+          sleep 30
+          echo "finished $(date -u +%H:%M:%S)"
